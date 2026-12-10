@@ -26,6 +26,8 @@ Fees, phone, email, the trust points and the "Ready to talk?" box live in **Site
 
 Pages are rendered on the server and cached. Sanity Live refreshes them as soon as content is published (`<SanityLive />` in the layout), so no webhook is needed.
 
+If Sanity isn't configured, or a field is left empty, the site falls back to the approved launch content in `lib/defaults.ts`. The site can be built and previewed before Sanity exists, and a blank field never breaks a page.
+
 ## Editing
 
 - **Visual editor** (Presentation tool, the first tab in `/studio`): shows the site with click-to-edit overlays and live previews of unpublished changes. Needs `SANITY_API_READ_TOKEN`.
@@ -34,8 +36,6 @@ Pages are rendered on the server and cached. Sanity Live refreshes them as soon 
 ## Enquiries
 
 Contact form submissions are saved in Sanity (Studio > Enquiries) and emailed through Resend. Each one is saved first, so it isn't lost if the email fails. Enquiries are created with IDs like `enquiry.<uuid>`. Sanity doesn't return documents with a dot in their ID to logged-out requests, so they stay private even though the dataset is public. Editors can mark each one New, Replied or Closed, add private notes, and delete old enquiries. Saving needs `SANITY_API_WRITE_TOKEN`.
-
-If Sanity isn't configured, or a field is left empty, the site falls back to the approved launch content in `lib/defaults.ts`. The site can be built and previewed before Sanity exists, and a blank field never breaks a page.
 
 ## Setup
 
