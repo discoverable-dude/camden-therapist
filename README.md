@@ -1,0 +1,83 @@
+# Camden Therapist
+
+Website for Cordy Griffiths (camdentherapist.co.uk). Built from the approved v3 design.
+
+- **Next.js 16** (App Router, server-rendered React Server Components)
+- **Sanity** CMS, with the editor embedded at `/studio`
+- **Resend** for contact form emails
+- Hosted on **Vercel**, deployed from GitHub
+
+## Pages
+
+| URL | Content in Sanity |
+|---|---|
+| `/` | Home |
+| `/about-me` | About me |
+| `/individual-therapy` | Individual therapy |
+| `/couples-therapy` | Couples therapy |
+| `/fees-and-locations` | Fees & locations |
+| `/contact` | Contact (form sends via Resend) |
+| `/privacy-notice` | Privacy notice (same URL as the old WordPress site) |
+| `/studio` | Sanity Studio for editing |
+
+Fees, phone, email, the trust points and the "Ready to talk?" box live in **Site settings**, so changing a fee there updates every page.
+
+## How content loads
+
+Pages are rendered on the server and cached. They refresh from Sanity every 60 seconds, or straight away when the Sanity webhook below is set up.
+
+If Sanity isn't configured, or a field is left empty, the site falls back to the approved launch content in `lib/defaults.ts`. The site can be built and previewed before Sanity exists, and a blank field never breaks a page.
+
+## Setup
+
+### 1. Sanity
+
+1. Create a project at [sanity.io/manage](https://www.sanity.io/manage) with a `production` dataset.
+2. In the project's **API > CORS origins**, add `http://localhost:3000` and the live domain (with credentials allowed), so the embedded Studio can log in.
+3. Put the project ID in `.env.local` (copy `.env.example`).
+4. Load the launch content and images:
+   ```bash
+   npx sanity login
+   npm run seed
+   ```
+   Only run the seed once. It overwrites the CMS content with the launch content.
+5. Invite Cordy to the project as an **Editor**. She edits at `https://www.camdentherapist.co.uk/studio`.
+
+### 2. Resend
+
+1. Add and verify `camdentherapist.co.uk` in Resend (DNS records at GoDaddy).
+2. Create an API key with sending access.
+3. Set `RESEND_API_KEY` and `CONTACT_FROM_EMAIL` (for example `Camden Therapist <website@camdentherapist.co.uk>`).
+4. Enquiries go to the email in Sanity Site settings unless `CONTACT_TO_EMAIL` is set. Reply-to is the enquirer, so Cordy can reply directly.
+
+Without `RESEND_API_KEY`, the form shows a message asking people to email or call instead.
+
+### 3. Vercel
+
+1. Import the GitHub repo into Vercel (framework preset: Next.js).
+2. Add every variable from `.env.example` under Settings > Environment Variables.
+3. Add the domain `www.camdentherapist.co.uk` (and redirect the bare domain to it), then update DNS at GoDaddy.
+
+### 4. Instant updates (optional)
+
+In Sanity, go to **API > Webhooks** and add a webhook:
+- URL: `https://www.camdentherapist.co.uk/api/revalidate`
+- Trigger on: create, update, delete
+- Secret: the same value as `SANITY_REVALIDATE_SECRET`
+
+## SEO built in
+
+- A page title, description and canonical URL for each page, editable in Sanity
+- `sitemap.xml` and `robots.txt`. Vercel preview URLs are set to noindex.
+- Structured data: `ProfessionalService` on the home page and `FAQPage` on Fees & locations
+- Optimised images (AVIF/WebP, correct sizes), self-hosted fonts, and alt text on every image
+- `/privacy-policy` redirects to `/privacy-notice`. The old site was a single page, so no other redirects are needed.
+
+## Development
+
+```bash
+npm install
+npm run dev      # http://localhost:3000
+npm run build
+npm run lint     # type check
+```
