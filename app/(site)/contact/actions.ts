@@ -3,6 +3,7 @@ import { randomUUID } from 'node:crypto'
 import { Resend } from 'resend'
 import { getContact, getSettings } from '@/lib/content'
 import { stegaClean } from 'next-sanity'
+import { renderAutoReply } from '@/lib/emails/autoReply'
 import { emailBaseUrl, renderEnquiryEmail } from '@/lib/emails/enquiry'
 import { writeClient } from '@/sanity/writeClient'
 
@@ -56,6 +57,22 @@ async function emailEnquiry(e: Enquiry, toDefault: string, savedId: string | nul
   }
 }
 
+// Acknowledgement to the enquirer. Failures are logged and never affect the form result.
+async function sendAutoReply(e: Enquiry, contact: Awaited<ReturnType<typeof getContact>>, replyTo: string, phone: string) {
+  const apiKey = process.env.RESEND_API_KEY
+  const content = contact.autoReply
+  if (!apiKey || !content.enabled) return
+  const from = process.env.CONTACT_FROM_EMAIL || 'Camden Therapist <onboarding@resend.dev>'
+  const firstName = e.name.split(/\s+/)[0] || e.name
+  const { subject, html, text } = renderAutoReply(content, { firstName, phone })
+  try {
+    const { error } = await new Resend(apiKey).emails.send({ from, to: [e.email], replyTo, subject, html, text })
+    if (error) throw new Error(error.message)
+  } catch (err) {
+    console.error('Auto-reply failed', err)
+  }
+}
+
 export async function sendEnquiry(_prev: FormState, formData: FormData): Promise<FormState> {
   const name = clean(formData.get('name'), 120)
   const phone = clean(formData.get('phone'), 40)
@@ -81,6 +98,10 @@ export async function sendEnquiry(_prev: FormState, formData: FormData): Promise
   const emailed = await emailEnquiry(enquiry, stegaClean(settings.email), savedId)
   if (savedId && emailed) {
     await writeClient!.patch(savedId).set({ emailSent: true }).commit().catch((err) => console.error('Could not mark enquiry as emailed', err))
+  }
+
+  if (savedId || emailed) {
+    await sendAutoReply(enquiry, contact, stegaClean(settings.email), stegaClean(settings.phone))
   }
 
   if (!savedId && !emailed) {

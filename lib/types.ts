@@ -96,6 +96,13 @@ export type ContactPage = {
   intro: string
   formNote: string
   successMessage: string
+  autoReply: {
+    enabled: boolean
+    subject: string
+    // Each paragraph may use {firstName} and {phone}
+    paragraphs: string[]
+    signOff: string
+  }
 }
 
 export type PrivacyBlock = { style: 'normal' | 'h2'; text: string }

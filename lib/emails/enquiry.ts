@@ -12,7 +12,7 @@ export type EnquiryEmailData = {
   studioLink?: string | null
 }
 
-const C = {
+export const C = {
   oat: '#F8F5EF',
   sage50: '#EEF3EC',
   line: '#DCE3D8',
@@ -21,10 +21,10 @@ const C = {
   green: '#3D7A4B',
   cta: '#2F4B6E',
 }
-const SANS = "-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif"
-const SERIF = "Georgia,'Times New Roman',serif"
+export const SANS = "-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif"
+export const SERIF = "Georgia,'Times New Roman',serif"
 
-const esc = (s: string) =>
+export const esc = (s: string) =>
   s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]!)
 
 // Base address for images and links in the email. Uses the live Vercel domain until the custom

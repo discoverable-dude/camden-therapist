@@ -280,6 +280,17 @@ export const defaultContact: ContactPage = {
   intro: "Send me a message and I'll get back to you. Everything you share is kept confidential.",
   formNote: 'Your details are only used to reply to your enquiry.',
   successMessage: "Thank you for your message. I'll be in touch soon.",
+  autoReply: {
+    enabled: true,
+    subject: 'Thank you for getting in touch',
+    paragraphs: [
+      'Hi {firstName},',
+      "Thank you for your message. I've received it and will get back to you as soon as I can to talk about next steps.",
+      "If you'd like to speak sooner, you're welcome to call me on {phone}. If I'm with a client, please leave a message and I'll return your call.",
+      'If you need urgent support, please call NHS 111 or contact Samaritans free on 116 123, any time of day or night. In an emergency, call 999.',
+    ],
+    signOff: 'Warm wishes,\nCordy Griffiths\nBACP-accredited therapist\nCamden Therapist',
+  },
 }
 
 export const defaultPrivacy: PrivacyPage = {

@@ -37,6 +37,8 @@ If Sanity isn't configured, or a field is left empty, the site falls back to the
 
 Contact form submissions are saved in Sanity (Studio > Enquiries) and emailed through Resend. Each one is saved first, so it isn't lost if the email fails. Enquiries are created with IDs like `enquiry.<uuid>`. Sanity doesn't return documents with a dot in their ID to logged-out requests, so they stay private even though the dataset is public. Editors can mark each one New, Replied or Closed, add private notes, and delete old enquiries. Saving needs `SANITY_API_WRITE_TOKEN`.
 
+Cordy gets a branded notification for each enquiry (`lib/emails/enquiry.ts`), and the enquirer gets an automatic acknowledgement (`lib/emails/autoReply.ts`). The acknowledgement's wording is edited in Sanity under Contact > Auto-reply email and can be switched off there. It never repeats the enquirer's message. Both need `RESEND_API_KEY` and a verified sending domain.
+
 ## Setup
 
 ### 1. Sanity
