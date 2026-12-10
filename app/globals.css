@@ -226,3 +226,6 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
 .steps{padding:0;margin-bottom:0}
 .form-card{background:#fff;border-radius:var(--radius);padding:40px}
 .prose p,.prose h2{overflow-wrap:anywhere}
+.legal-links{display:flex;gap:24px;flex-wrap:wrap}
+.legal a{color:inherit}
+.legal a:hover{color:var(--green)}

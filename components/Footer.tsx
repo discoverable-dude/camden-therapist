@@ -32,7 +32,10 @@ export async function Footer() {
         </div>
         <div className="legal">
           <span>© {new Date().getFullYear()} {s.siteName}</span>
-          <span><Link href="/privacy-notice" style={{ color: 'inherit' }}>Privacy notice</Link></span>
+          <span className="legal-links">
+            <Link href="/privacy-notice">Privacy notice</Link>
+            <span>Brought to life by <a href="https://discoverable.co.uk" target="_blank" rel="noopener">Discoverable</a></span>
+          </span>
         </div>
       </div>
     </footer>
