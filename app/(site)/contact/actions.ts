@@ -2,14 +2,14 @@
 import { randomUUID } from 'node:crypto'
 import { Resend } from 'resend'
 import { getContact, getSettings } from '@/lib/content'
-import { SITE_URL } from '@/lib/site'
+import { stegaClean } from 'next-sanity'
+import { emailBaseUrl, renderEnquiryEmail } from '@/lib/emails/enquiry'
 import { writeClient } from '@/sanity/writeClient'
 
 export type FormState = { status: 'idle' | 'ok' | 'error'; message: string; fields?: Record<string, string> }
 
 const INTERESTS = ['Individual therapy', 'Couples therapy', 'Not sure yet']
 const clean = (v: FormDataEntryValue | null, max: number) => String(v ?? '').trim().slice(0, max)
-const escapeHtml = (s: string) => s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]!)
 
 type Enquiry = { name: string; phone: string; email: string; interest: string; message: string }
 
@@ -36,7 +36,7 @@ async function saveEnquiry(e: Enquiry): Promise<string | null> {
   }
 }
 
-async function emailEnquiry(e: Enquiry, toDefault: string): Promise<boolean> {
+async function emailEnquiry(e: Enquiry, toDefault: string, savedId: string | null): Promise<boolean> {
   const apiKey = process.env.RESEND_API_KEY
   if (!apiKey) {
     console.error('RESEND_API_KEY is not set: enquiry email not sent')
@@ -44,19 +44,10 @@ async function emailEnquiry(e: Enquiry, toDefault: string): Promise<boolean> {
   }
   const to = (process.env.CONTACT_TO_EMAIL || toDefault).split(',').map((s) => s.trim()).filter(Boolean)
   const from = process.env.CONTACT_FROM_EMAIL || 'Camden Therapist <onboarding@resend.dev>'
-  const lines = [`Name: ${e.name}`, `Phone: ${e.phone}`, `Email: ${e.email}`, `Interested in: ${e.interest}`, '', 'Message:', e.message || '(none)']
-  const footer = `Sent from the contact form at camdentherapist.co.uk. Reply to this email to answer ${e.name} directly. All enquiries are also saved in the website editor: ${SITE_URL}/studio`
+  const studioLink = savedId ? `${emailBaseUrl()}/studio/intent/edit/id=${encodeURIComponent(savedId)};type=enquiry` : null
+  const { subject, html, text } = renderEnquiryEmail({ ...e, receivedAt: new Date(), studioLink })
   try {
-    const { error } = await new Resend(apiKey).emails.send({
-      from,
-      to,
-      replyTo: e.email,
-      subject: `New enquiry from ${e.name} (${e.interest})`,
-      text: [...lines, '', footer].join('\n'),
-      html: `<div style="font-family:system-ui,sans-serif;font-size:15px;line-height:1.6">${lines
-        .map((l) => (l ? escapeHtml(l) : '&nbsp;'))
-        .join('<br>')}<p style="color:#666;font-size:13px">${escapeHtml(footer)}</p></div>`,
-    })
+    const { error } = await new Resend(apiKey).emails.send({ from, to, replyTo: e.email, subject, html, text })
     if (error) throw new Error(error.message)
     return true
   } catch (err) {
@@ -87,7 +78,7 @@ export async function sendEnquiry(_prev: FormState, formData: FormData): Promise
 
   // Save first so the enquiry is never lost, then email. Either one succeeding counts as received.
   const savedId = await saveEnquiry(enquiry)
-  const emailed = await emailEnquiry(enquiry, settings.email)
+  const emailed = await emailEnquiry(enquiry, stegaClean(settings.email), savedId)
   if (savedId && emailed) {
     await writeClient!.patch(savedId).set({ emailSent: true }).commit().catch((err) => console.error('Could not mark enquiry as emailed', err))
   }
