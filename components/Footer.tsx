@@ -34,7 +34,7 @@ export async function Footer() {
           <span>© {new Date().getFullYear()} {s.siteName}</span>
           <span className="legal-links">
             <Link href="/privacy-notice">Privacy notice</Link>
-            <span>Brought to life by <a href="https://discoverable.co.uk" target="_blank" rel="noopener">Discoverable</a></span>
+            <span>Brought to life by <a href="https://www.discoverable.co.uk/" target="_blank" rel="noopener">Discoverable</a></span>
           </span>
         </div>
       </div>
