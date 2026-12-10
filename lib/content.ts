@@ -1,6 +1,6 @@
 import 'server-only'
 import { cache } from 'react'
-import { client } from '@/sanity/client'
+import { sanityFetch } from '@/sanity/live'
 import {
   defaultAbout,
   defaultContact,
@@ -55,10 +55,9 @@ function merge<T>(fallback: T, value: unknown): T {
   return value as T
 }
 
-async function load<T>(key: keyof typeof QUERIES, fallback: T): Promise<T> {
-  if (!client) return fallback
+async function load<T>(key: keyof typeof QUERIES, fallback: T, stega: boolean): Promise<T> {
   try {
-    const data = await client.fetch(QUERIES[key], {}, { next: { revalidate: 60, tags: ['sanity', key] } })
+    const { data } = await sanityFetch({ query: QUERIES[key], ...(stega ? {} : { stega: false }) })
     return merge(fallback, data)
   } catch (err) {
     console.error(`Sanity fetch failed for ${key}`, err)
@@ -66,11 +65,12 @@ async function load<T>(key: keyof typeof QUERIES, fallback: T): Promise<T> {
   }
 }
 
-export const getSettings = cache(() => load<SiteSettings>('siteSettings', defaultSettings))
-export const getHome = cache(() => load<HomePage>('homePage', defaultHome))
-export const getAbout = cache(() => load<AboutPage>('aboutPage', defaultAbout))
-export const getIndividual = cache(() => load<ServicePage>('individualTherapy', defaultIndividual))
-export const getCouples = cache(() => load<ServicePage>('couplesTherapy', defaultCouples))
-export const getFees = cache(() => load<FeesPage>('feesPage', defaultFees))
-export const getContact = cache(() => load<ContactPage>('contactPage', defaultContact))
-export const getPrivacy = cache(() => load<PrivacyPage>('privacyPage', defaultPrivacy))
+// Pass stega=false for page metadata: titles and descriptions must stay free of edit markers.
+export const getSettings = cache((stega: boolean = true) => load<SiteSettings>('siteSettings', defaultSettings, stega))
+export const getHome = cache((stega: boolean = true) => load<HomePage>('homePage', defaultHome, stega))
+export const getAbout = cache((stega: boolean = true) => load<AboutPage>('aboutPage', defaultAbout, stega))
+export const getIndividual = cache((stega: boolean = true) => load<ServicePage>('individualTherapy', defaultIndividual, stega))
+export const getCouples = cache((stega: boolean = true) => load<ServicePage>('couplesTherapy', defaultCouples, stega))
+export const getFees = cache((stega: boolean = true) => load<FeesPage>('feesPage', defaultFees, stega))
+export const getContact = cache((stega: boolean = true) => load<ContactPage>('contactPage', defaultContact, stega))
+export const getPrivacy = cache((stega: boolean = true) => load<PrivacyPage>('privacyPage', defaultPrivacy, stega))

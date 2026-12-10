@@ -3,7 +3,7 @@ import { getIndividual, getSettings } from '@/lib/content'
 import { pageMetadata } from '@/lib/seo'
 
 export async function generateMetadata() {
-  const p = await getIndividual()
+  const p = await getIndividual(false)
   return pageMetadata(p.seo, '/individual-therapy', p.image)
 }
 

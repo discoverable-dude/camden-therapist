@@ -1,6 +1,6 @@
 import Link from 'next/link'
 import { getSettings } from '@/lib/content'
-import { telHref } from '@/lib/site'
+import { mailHref, telHref } from '@/lib/site'
 import { Icon } from './Icon'
 
 export async function CtaBand({ spaced = true }: { spaced?: boolean }) {
@@ -16,7 +16,7 @@ export async function CtaBand({ spaced = true }: { spaced?: boolean }) {
           <div className="actions">
             <Link href="/contact" className="btn btn-cta">Get in touch</Link>
             <a className="plain" href={telHref(s.phone)}><Icon name="phone" />{s.phone}</a>
-            <a className="plain" href={`mailto:${s.email}`}><Icon name="mail" />{s.email}</a>
+            <a className="plain" href={mailHref(s.email)}><Icon name="mail" />{s.email}</a>
           </div>
         </div>
       </div>

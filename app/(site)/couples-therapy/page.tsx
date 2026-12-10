@@ -3,7 +3,7 @@ import { getCouples, getSettings } from '@/lib/content'
 import { pageMetadata } from '@/lib/seo'
 
 export async function generateMetadata() {
-  const p = await getCouples()
+  const p = await getCouples(false)
   return pageMetadata(p.seo, '/couples-therapy', p.image)
 }
 

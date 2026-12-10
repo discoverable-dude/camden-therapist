@@ -1,3 +1,4 @@
+import { stegaClean } from 'next-sanity'
 import { CtaBand } from '@/components/CtaBand'
 import { Icon } from '@/components/Icon'
 import { PageHero } from '@/components/PageHero'
@@ -5,7 +6,7 @@ import { getFees, getSettings } from '@/lib/content'
 import { pageMetadata } from '@/lib/seo'
 
 export async function generateMetadata() {
-  const f = await getFees()
+  const f = await getFees(false)
   return pageMetadata(f.seo, '/fees-and-locations', f.image)
 }
 
@@ -18,7 +19,7 @@ export default async function FeesPage() {
   }
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqLd) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(stegaClean(faqLd)) }} />
       <PageHero crumb="Fees & locations" heading={f.heading} intro={f.intro} image={f.image} secondary={{ href: '/about-me', label: 'About me' }} />
 
       <section className="section tint">

@@ -1,3 +1,5 @@
+import { stegaClean } from 'next-sanity'
+
 export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || 'https://www.camdentherapist.co.uk').replace(/\/$/, '')
 
 export const NAV = [
@@ -8,4 +10,5 @@ export const NAV = [
   { href: '/fees-and-locations', label: 'Fees & locations' },
 ] as const
 
-export const telHref = (phone: string) => 'tel:' + phone.replace(/[^\d+]/g, '')
+export const telHref = (phone: string) => 'tel:' + stegaClean(phone).replace(/[^\d+]/g, '')
+export const mailHref = (email: string) => 'mailto:' + stegaClean(email).trim()

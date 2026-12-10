@@ -1,4 +1,5 @@
 import { defineArrayMember, defineField, defineType } from 'sanity'
+import { enquiry } from './enquiry'
 import { iconField, imageField, paragraphs, seoField, str, txt } from './fields'
 
 export const siteSettings = defineType({
@@ -219,4 +220,4 @@ export const privacyPage = defineType({
   preview: { prepare: () => ({ title: 'Privacy notice' }) },
 })
 
-export const schemaTypes = [siteSettings, homePage, aboutPage, servicePage, feesPage, contactPage, privacyPage]
+export const schemaTypes = [enquiry, siteSettings, homePage, aboutPage, servicePage, feesPage, contactPage, privacyPage]

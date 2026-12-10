@@ -1,7 +1,7 @@
 import Image from 'next/image'
 import Link from 'next/link'
 import { getSettings } from '@/lib/content'
-import { NAV, telHref } from '@/lib/site'
+import { NAV, mailHref, telHref } from '@/lib/site'
 import { Picture } from './Picture'
 
 export async function Footer() {
@@ -24,7 +24,7 @@ export async function Footer() {
           <div>
             <h4>Contact</h4>
             <ul>
-              <li><a href={`mailto:${s.email}`}>{s.email}</a></li>
+              <li><a href={mailHref(s.email)}>{s.email}</a></li>
               <li><a href={telHref(s.phone)}>{s.phone}</a></li>
             </ul>
           </div>

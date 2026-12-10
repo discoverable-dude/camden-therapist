@@ -1,8 +1,12 @@
 import type { Metadata, Viewport } from 'next'
+import { VisualEditing } from 'next-sanity/visual-editing'
 import { Figtree, Newsreader } from 'next/font/google'
+import { draftMode } from 'next/headers'
+import { DraftModeBar } from '@/components/DraftModeBar'
 import { Footer } from '@/components/Footer'
 import { Header } from '@/components/Header'
 import { SITE_URL } from '@/lib/site'
+import { SanityLive } from '@/sanity/live'
 import '../globals.css'
 
 const body = Figtree({ subsets: ['latin'], variable: '--font-body', display: 'swap' })
@@ -16,7 +20,8 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = { themeColor: '#F8F5EF' }
 
-export default function SiteLayout({ children }: { children: React.ReactNode }) {
+export default async function SiteLayout({ children }: { children: React.ReactNode }) {
+  const { isEnabled: isDraftMode } = await draftMode()
   return (
     <html lang="en-GB" className={`${body.variable} ${heading.variable}`}>
       <body>
@@ -24,6 +29,8 @@ export default function SiteLayout({ children }: { children: React.ReactNode }) 
         <Header />
         <main id="main">{children}</main>
         <Footer />
+        <SanityLive />
+        {isDraftMode ? (<><VisualEditing /><DraftModeBar /></>) : null}
       </body>
     </html>
   )

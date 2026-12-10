@@ -6,7 +6,7 @@ import { getAbout, getSettings } from '@/lib/content'
 import { pageMetadata } from '@/lib/seo'
 
 export async function generateMetadata() {
-  const a = await getAbout()
+  const a = await getAbout(false)
   return pageMetadata(a.seo, '/about-me', a.image)
 }
 

@@ -1,3 +1,4 @@
+import { stegaClean } from 'next-sanity'
 import type { IconName } from '@/lib/types'
 
 const PATHS: Record<IconName | 'arrow' | 'check' | 'mail' | 'phone', React.ReactNode> = {
@@ -20,7 +21,7 @@ export type AnyIcon = keyof typeof PATHS
 export function Icon({ name }: { name: AnyIcon }) {
   return (
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.7} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      {PATHS[name] ?? PATHS.heart}
+      {PATHS[stegaClean(name)] ?? PATHS.heart}
     </svg>
   )
 }

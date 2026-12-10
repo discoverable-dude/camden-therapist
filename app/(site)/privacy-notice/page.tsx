@@ -3,7 +3,7 @@ import { getPrivacy } from '@/lib/content'
 import { pageMetadata } from '@/lib/seo'
 
 export async function generateMetadata() {
-  const p = await getPrivacy()
+  const p = await getPrivacy(false)
   return pageMetadata(p.seo, '/privacy-notice')
 }
 

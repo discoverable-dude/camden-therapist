@@ -1,12 +1,13 @@
+import { stegaClean } from 'next-sanity'
 import Link from 'next/link'
 import { Icon } from '@/components/Icon'
 import { getContact, getFees, getSettings } from '@/lib/content'
 import { pageMetadata } from '@/lib/seo'
-import { telHref } from '@/lib/site'
+import { mailHref, telHref } from '@/lib/site'
 import { ContactForm } from './ContactForm'
 
 export async function generateMetadata() {
-  const c = await getContact()
+  const c = await getContact(false)
   return pageMetadata(c.seo, '/contact')
 }
 
@@ -27,12 +28,12 @@ export default async function ContactPage() {
           <div className="aside">
             <div className="panel">
               <h3>Contact details</h3>
-              <div className="info"><Icon name="mail" /><div><span>Email</span><a href={`mailto:${s.email}`}>{s.email}</a></div></div>
+              <div className="info"><Icon name="mail" /><div><span>Email</span><a href={mailHref(s.email)}>{s.email}</a></div></div>
               <div className="info"><Icon name="phone" /><div><span>Phone</span><a href={telHref(s.phone)}>{s.phone}</a></div></div>
             </div>
             <div className="panel">
               <h3>Locations</h3>
-              {f.locations.map((l) => (<div className="info" key={l.title}><Icon name={l.icon} /><div>{l.title === 'Online' ? 'Online by Zoom' : l.title}</div></div>))}
+              {f.locations.map((l) => (<div className="info" key={l.title}><Icon name={l.icon} /><div>{stegaClean(l.title) === 'Online' ? 'Online by Zoom' : l.title}</div></div>))}
             </div>
           </div>
         </div>

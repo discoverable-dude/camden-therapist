@@ -8,6 +8,15 @@ export const structure: StructureResolver = (S) =>
   S.list()
     .title('Website')
     .items([
+      S.listItem()
+        .title('Enquiries')
+        .id('enquiries')
+        .child(
+          S.documentTypeList('enquiry')
+            .title('Enquiries')
+            .defaultOrdering([{ field: 'submittedAt', direction: 'desc' }]),
+        ),
+      S.divider(),
       single(S, 'homePage', 'homePage', 'Home'),
       single(S, 'aboutPage', 'aboutPage', 'About me'),
       single(S, 'individualTherapy', 'servicePage', 'Individual therapy'),
@@ -18,5 +27,8 @@ export const structure: StructureResolver = (S) =>
       S.divider(),
       single(S, 'siteSettings', 'siteSettings', 'Site settings (fees, contact details)'),
     ])
+
+// Enquiries only come from the contact form, so they can't be created in the Studio either.
+export const NO_CREATE_TYPES = new Set(['enquiry'])
 
 export const SINGLETON_TYPES = new Set(['siteSettings', 'homePage', 'aboutPage', 'servicePage', 'feesPage', 'contactPage', 'privacyPage'])

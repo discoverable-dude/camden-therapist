@@ -1,3 +1,4 @@
+import { stegaClean } from 'next-sanity'
 import Link from 'next/link'
 import { CtaBand } from './CtaBand'
 import { Icon } from './Icon'
@@ -42,7 +43,7 @@ export function ServicePageView({ p, fee }: { p: ServicePage; fee: number }) {
           <div className="fee">
             <h3>{p.sideHeading}</h3>
             <p className="note" style={{ marginTop: 8 }}>{p.sideText}</p>
-            <Link href={p.sideLinkHref} className="textlink" style={{ marginTop: 18 }}>{p.sideLinkLabel} <Icon name="arrow" /></Link>
+            <Link href={stegaClean(p.sideLinkHref)} className="textlink" style={{ marginTop: 18 }}>{p.sideLinkLabel} <Icon name="arrow" /></Link>
           </div>
         </div>
       </section>

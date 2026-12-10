@@ -1,3 +1,4 @@
+import { stegaClean } from 'next-sanity'
 import Link from 'next/link'
 import { CtaBand } from '@/components/CtaBand'
 import { Icon } from '@/components/Icon'
@@ -7,7 +8,7 @@ import { pageMetadata } from '@/lib/seo'
 import { SITE_URL, telHref } from '@/lib/site'
 
 export async function generateMetadata() {
-  const home = await getHome()
+  const home = await getHome(false)
   return pageMetadata(home.seo, '/', home.heroImage, { absoluteTitle: `Camden Therapist | ${home.seo.title}` })
 }
 
@@ -36,7 +37,7 @@ export default async function HomePage() {
 
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(stegaClean(jsonLd)) }} />
       <section className="hero">
         <div className="wrap">
           <div className="hero-grid">

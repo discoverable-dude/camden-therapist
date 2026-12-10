@@ -24,7 +24,16 @@ Fees, phone, email, the trust points and the "Ready to talk?" box live in **Site
 
 ## How content loads
 
-Pages are rendered on the server and cached. They refresh from Sanity every 60 seconds, or straight away when the Sanity webhook below is set up.
+Pages are rendered on the server and cached. Sanity Live refreshes them as soon as content is published (`<SanityLive />` in the layout), so no webhook is needed.
+
+## Editing
+
+- **Visual editor** (Presentation tool, the first tab in `/studio`): shows the site with click-to-edit overlays and live previews of unpublished changes. Needs `SANITY_API_READ_TOKEN`.
+- **Structure**: every page as a form, plus Site settings and Enquiries.
+
+## Enquiries
+
+Contact form submissions are saved in Sanity (Studio > Enquiries) and emailed through Resend. Each one is saved first, so it isn't lost if the email fails. Enquiries are created with IDs like `enquiry.<uuid>`. Sanity doesn't return documents with a dot in their ID to logged-out requests, so they stay private even though the dataset is public. Editors can mark each one New, Replied or Closed, add private notes, and delete old enquiries. Saving needs `SANITY_API_WRITE_TOKEN`.
 
 If Sanity isn't configured, or a field is left empty, the site falls back to the approved launch content in `lib/defaults.ts`. The site can be built and previewed before Sanity exists, and a blank field never breaks a page.
 
@@ -33,15 +42,16 @@ If Sanity isn't configured, or a field is left empty, the site falls back to the
 ### 1. Sanity
 
 1. Create a project at [sanity.io/manage](https://www.sanity.io/manage) with a `production` dataset.
-2. In the project's **API > CORS origins**, add `http://localhost:3000` and the live domain (with credentials allowed), so the embedded Studio can log in.
-3. Put the project ID in `.env.local` (copy `.env.example`).
-4. Load the launch content and images:
+2. In the project's **API > CORS origins**, add `http://localhost:3000`, `https://camden-therapist.vercel.app` and the live domain, each with credentials allowed. The Studio login and live updates both need this.
+3. Under **API > Tokens**, create a **Viewer** token (`SANITY_API_READ_TOKEN`) and an **Editor** token (`SANITY_API_WRITE_TOKEN`). Add both to Vercel as Sensitive variables.
+4. Put the project ID in `.env.local` (copy `.env.example`).
+5. Load the launch content and images:
    ```bash
    npx sanity login
    npm run seed
    ```
    Only run the seed once. It overwrites the CMS content with the launch content.
-5. Invite Cordy to the project as an **Editor**. She edits at `https://www.camdentherapist.co.uk/studio`.
+6. Invite Cordy to the project as an **Editor**. She edits at `https://www.camdentherapist.co.uk/studio`.
 
 ### 2. Resend
 
