@@ -17,7 +17,7 @@ const img = (src: string, alt: string, w: number, h: number) => ({ src, alt, w, 
 
 export const IMAGES = {
   cordy: img('/images/cordy-griffiths.jpg', 'Cordy Griffiths, psychotherapist in Camden', 700, 1050),
-  cordyPortrait: img('/images/cordy-griffiths-portrait.jpg', 'Cordy Griffiths', 832, 1040),
+  cordyPortrait: img('/images/cordy-griffiths-portrait.jpg', 'Cordy Griffiths', 1000, 1250),
   room: img('/images/therapy-room.jpg', 'Calm therapy room with two armchairs', 1200, 900),
   individual: img(
     '/images/individual-therapy.jpg',
