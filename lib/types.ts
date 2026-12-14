@@ -112,3 +112,20 @@ export type PrivacyPage = {
   heading: string
   body: PrivacyBlock[]
 }
+
+// Portable Text as stored in Sanity. Images in the body use the same {src, alt, w, h} shape as
+// the rest of the site, plus an optional caption.
+export type PostBodyBlock =
+  | { _type: 'block'; _key: string; style?: string; listItem?: string; level?: number; markDefs?: { _key: string; _type: string; href?: string }[]; children: { _type: 'span'; _key: string; text: string; marks?: string[] }[] }
+  | ({ _type: 'image'; _key: string; caption?: string | null } & Img)
+
+export type Post = {
+  title: string
+  slug: string
+  seoTitle?: string | null
+  description: string
+  publishedAt: string
+  body: PostBodyBlock[]
+}
+
+export type PostSummary = Pick<Post, 'title' | 'slug' | 'description' | 'publishedAt'>

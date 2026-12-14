@@ -42,7 +42,7 @@ p+p{margin-top:1em}
 .textlink svg{width:18px;height:18px}
 
 /* header */
-header{position:sticky;top:0;z-index:20;background:rgba(248,245,239,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.site-header{position:sticky;top:0;z-index:20;background:rgba(248,245,239,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
 .nav{display:flex;align-items:center;justify-content:space-between;height:84px;gap:24px}
 .nav .logo img{height:58px;width:auto}
 .nav ul{display:flex;list-style:none;gap:30px;align-items:center}
@@ -229,3 +229,23 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
 .legal-links{display:flex;gap:24px;flex-wrap:wrap}
 .legal a{color:inherit}
 .legal a:hover{color:var(--green)}
+/* blog */
+.post-list{list-style:none;padding:0;margin:40px 0 0;display:grid;gap:20px}
+.post-card{background:#fff;border-radius:var(--radius);padding:32px}
+.post-card h2{font-size:1.6rem;margin-bottom:.3em}
+.post-card h2 a{color:var(--ink);text-decoration:none}
+.post-card h2 a:hover{color:var(--green)}
+.post-card p{color:var(--muted)}
+.post-date{font-size:15px;color:var(--muted);margin-bottom:10px}
+.post-card .textlink{margin-top:16px}
+.prose h3{font-size:1.25rem;margin:1.4em 0 .4em}
+.prose ul,.prose ol{margin:0 0 1em 1.3em}
+.prose li{margin:.3em 0}
+.prose a{color:var(--green)}
+.prose blockquote{margin:1.2em 0;padding:4px 0 4px 20px;font-family:var(--font-heading),Georgia,serif;font-size:1.2rem;color:var(--ink)}
+.post-figure{margin:1.6em 0;max-width:480px}
+.post-figure img{border-radius:var(--radius);width:100%;height:auto}
+.post-figure figcaption{font-size:15px;color:var(--muted);margin-top:8px}
+.post-header{padding:56px 0 8px}
+.post-header h1{margin:8px 0 14px;max-width:18em}
+.post-wrap{padding:24px 0 72px}

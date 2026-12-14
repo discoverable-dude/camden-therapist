@@ -17,6 +17,7 @@ Website for Cordy Griffiths (camdentherapist.co.uk). Built from the approved v3 
 | `/couples-therapy` | Couples therapy |
 | `/fees-and-locations` | Fees & locations |
 | `/contact` | Contact (form sends via Resend) |
+| `/blog`, `/blog/[slug]` | Blog posts (migrated from WordPress; old URLs redirect) |
 | `/privacy-notice` | Privacy notice (same URL as the old WordPress site) |
 | `/studio` | Sanity Studio for editing |
 

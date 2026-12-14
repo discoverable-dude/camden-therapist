@@ -24,6 +24,10 @@ export const structure: StructureResolver = (S) =>
       single(S, 'feesPage', 'feesPage', 'Fees & locations'),
       single(S, 'contactPage', 'contactPage', 'Contact'),
       single(S, 'privacyPage', 'privacyPage', 'Privacy notice'),
+      S.listItem()
+        .title('Blog posts')
+        .id('posts')
+        .child(S.documentTypeList('post').title('Blog posts').defaultOrdering([{ field: 'publishedAt', direction: 'desc' }])),
       S.divider(),
       single(S, 'siteSettings', 'siteSettings', 'Site settings (fees, contact details)'),
     ])

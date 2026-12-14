@@ -11,8 +11,11 @@ import {
   defaultPrivacy,
   defaultSettings,
 } from './defaults'
+import postsDefault from './posts-default.json'
 import type {
   AboutPage,
+  Post,
+  PostSummary,
   ContactPage,
   FeesPage,
   HomePage,
@@ -74,3 +77,39 @@ export const getCouples = cache((stega: boolean = true) => load<ServicePage>('co
 export const getFees = cache((stega: boolean = true) => load<FeesPage>('feesPage', defaultFees, stega))
 export const getContact = cache((stega: boolean = true) => load<ContactPage>('contactPage', defaultContact, stega))
 export const getPrivacy = cache((stega: boolean = true) => load<PrivacyPage>('privacyPage', defaultPrivacy, stega))
+
+// ---------- Blog ----------
+const defaultPosts = (postsDefault as unknown as Post[]).slice().sort((a, b) => b.publishedAt.localeCompare(a.publishedAt))
+const POST_SUMMARY = `title, "slug": slug.current, description, publishedAt`
+const POST_FULL = `${POST_SUMMARY}, seoTitle, body[]{..., _type == "image" => {_type, _key, alt, caption, "src": asset->url, "w": asset->metadata.dimensions.width, "h": asset->metadata.dimensions.height}}`
+
+// Uses Sanity's posts once any exist; until the posts are loaded into Sanity it shows the migrated ones.
+export const getPosts = cache(async (stega: boolean = true): Promise<{ posts: PostSummary[]; fromSanity: boolean }> => {
+  try {
+    const { data } = await sanityFetch({
+      query: `*[_type == "post" && defined(slug.current) && defined(publishedAt)] | order(publishedAt desc){${POST_SUMMARY}}`,
+      ...(stega ? {} : { stega: false }),
+    })
+    const posts = (data ?? []) as PostSummary[]
+    if (posts.length) return { posts, fromSanity: true }
+  } catch (err) {
+    console.error('Sanity fetch failed for posts', err)
+  }
+  return { posts: defaultPosts, fromSanity: false }
+})
+
+export const getPost = cache(async (slug: string, stega: boolean = true): Promise<Post | null> => {
+  const { fromSanity } = await getPosts(false)
+  if (!fromSanity) return defaultPosts.find((p) => p.slug === slug) ?? null
+  try {
+    const { data } = await sanityFetch({
+      query: `*[_type == "post" && slug.current == $slug][0]{${POST_FULL}}`,
+      params: { slug },
+      ...(stega ? {} : { stega: false }),
+    })
+    return (data as Post | null) ?? null
+  } catch (err) {
+    console.error('Sanity fetch failed for post', slug, err)
+    return defaultPosts.find((p) => p.slug === slug) ?? null
+  }
+})

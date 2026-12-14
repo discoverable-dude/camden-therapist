@@ -9,9 +9,10 @@ export function Header() {
   const pathname = usePathname()
   const [open, setOpen] = useState(false)
   useEffect(() => setOpen(false), [pathname])
+  const isActive = (href: string) => pathname === href || (href !== '/' && pathname.startsWith(href + '/'))
 
   return (
-    <header>
+    <header className="site-header">
       <div className="wrap nav">
         <Link href="/" className="logo" aria-label="Camden Therapist home">
           <Image src="/images/camden-therapist-logo.png" alt="Camden Therapist" width={600} height={194} priority style={{ width: 'auto' }} />
@@ -19,7 +20,7 @@ export function Header() {
         <ul>
           {NAV.map((item) => (
             <li key={item.href}>
-              <Link href={item.href} className={pathname === item.href ? 'active' : undefined} aria-current={pathname === item.href ? 'page' : undefined}>
+              <Link href={item.href} className={isActive(item.href) ? 'active' : undefined} aria-current={pathname === item.href ? 'page' : undefined}>
                 {item.label}
               </Link>
             </li>
