@@ -1,0 +1,27 @@
+Type,Name,Data,TTL,Note
+A,@,92.205.1.246,10800 seconds,Old WordPress hosting (GoDaddy). Being replaced by Vercel at go-live
+A,admin,92.205.1.246,10800 seconds,Old hosting
+A,mail,92.205.1.246,10800 seconds,Old hosting mail server (MX points here)
+NS,@,ns37.domaincontrol.com.,1 Hour,GoDaddy nameserver (not editable)
+NS,@,ns38.domaincontrol.com.,1 Hour,GoDaddy nameserver (not editable)
+CNAME,autodiscover,autodiscover.outlook.com.,1 Hour,Microsoft 365 email setup
+CNAME,cpanel,camdentherapist.co.uk.,10800 seconds,Old hosting control panel
+CNAME,email,email.secureserver.net.,1 Hour,GoDaddy email
+CNAME,lyncdiscover,webdir.online.lync.com.,1 Hour,Microsoft Skype for Business
+CNAME,msoid,clientconfig.microsoftonline-p.net.,1 Hour,Microsoft 365
+CNAME,rsend,rsend-euw1.forge.rmta.net.,1 Hour,Resend (contact form email)
+CNAME,send,send.forge.rmta.net.,1 Hour,Resend (contact form email)
+CNAME,sip,sipdir.online.lync.com.,1 Hour,Microsoft Skype for Business
+CNAME,webdisk,camdentherapist.co.uk.,10800 seconds,Old hosting
+CNAME,webdisk.admin,camdentherapist.co.uk.,10800 seconds,Old hosting
+CNAME,whm,camdentherapist.co.uk.,10800 seconds,Old hosting
+CNAME,www,camdentherapist.co.uk.,10800 seconds,Being replaced by Vercel at go-live
+CNAME,www.admin,camdentherapist.co.uk.,10800 seconds,Old hosting
+CNAME,_domainconnect,_domainconnect.gd.domaincontrol.com.,1 Hour,GoDaddy
+SOA,@,Primary nameserver: ns37.domaincontrol.com.,1 Hour,GoDaddy (not editable)
+MX,@,mail.camdentherapist.co.uk. (Priority: 0),1 Hour,Email for @camdentherapist.co.uk goes to the old hosting server
+TXT,@,google-site-verification=yFh2OfHCoCRHeRzB1qVaxaBkfNmX7A9FtlxAYrEF5T8,1 Hour,Google Search Console verification. Keep
+TXT,@,v=spf1 include:secureserver.net -all,1 Hour,SPF for GoDaddy email
+TXT,resend._domainkey,p=MIGfMA0GCSqGSIb3DQEBAQUAA4GNADCBiQKBgQDFuFC8o54pJcRxqT9ZO+Xf2FnfAspx/RTCiqVVzygsGlIAmFRMMbOUn/68/+AdT63ryLYsEk9/9lmta3UXxRMw2MWF2z+/2JhYhdxsy4BecjFJf6zbsOkViSEKoqxBf+uBvCBMb89TszPTijujYWKFvXlAmOOOJs2S5mTcXhdL6wIDAQAB,1 Hour,Resend DKIM. Transcribed from a screenshot: if it ever needs re-entering copy it from Resend > Domains instead
+SRV,_sip._tls.@,100 1 443 sipdir.online.lync.com.,1 Hour,Microsoft Skype for Business
+SRV,_sipfederationtls._tcp.@,100 1 5061 sipfed.online.lync.com.,1 Hour,Microsoft Skype for Business
