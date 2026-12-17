@@ -249,3 +249,9 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
 .post-header{padding:56px 0 8px}
 .post-header h1{margin:8px 0 14px;max-width:18em}
 .post-wrap{padding:24px 0 72px}
+/* steps: one column per step on desktop (up to 4), 2x2 for four steps on tablets */
+.steps[data-count="4"]{grid-template-columns:repeat(4,1fr);gap:24px}
+.steps[data-count="2"]{grid-template-columns:repeat(2,1fr)}
+@media (max-width:1080px){.steps[data-count="4"]{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:600px){.steps[data-count]{grid-template-columns:1fr}}
+@media (max-width:900px){.steps[data-count="3"]{grid-template-columns:1fr}}

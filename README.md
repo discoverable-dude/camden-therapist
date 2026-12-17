@@ -25,7 +25,7 @@ Fees, phone, email, the trust points and the "Ready to talk?" box live in **Site
 
 ## How content loads
 
-Pages are rendered on the server and cached. Sanity Live refreshes them as soon as content is published (`<SanityLive />` in the layout), so no webhook is needed.
+Pages are rendered on the server and cached. **The Sanity webhook is required:** when content is published it calls `/api/revalidate`, which expires every cached page so the change is live within a few seconds. (Sanity Live in the layout also refreshes pages, but only while someone has the site open, so on its own it leaves pages stale.)
 
 If Sanity isn't configured, or a field is left empty, the site falls back to the approved launch content in `lib/defaults.ts`. The site can be built and previewed before Sanity exists, and a blank field never breaks a page.
 
@@ -71,7 +71,7 @@ Without `RESEND_API_KEY`, the form shows a message asking people to email or cal
 2. Add every variable from `.env.example` under Settings > Environment Variables.
 3. Add the domain `www.camdentherapist.co.uk` (and redirect the bare domain to it), then update DNS at GoDaddy.
 
-### 4. Instant updates (optional)
+### 4. Rebuild on publish (required)
 
 In Sanity, go to **API > Webhooks** and add a webhook:
 - URL: `https://www.camdentherapist.co.uk/api/revalidate`

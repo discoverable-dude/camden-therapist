@@ -27,7 +27,7 @@ export default async function AboutPage() {
         <div className="wrap">
           <h2>{a.expectHeading}</h2>
           <p className="lede">{a.expectIntro}</p>
-          <ol className="steps" style={{ marginTop: 40, listStyle: 'none' }}>
+          <ol className="steps" data-count={a.steps.length} style={{ marginTop: 40, listStyle: 'none' }}>
             {a.steps.map((st, i) => (
               <li className="step" key={st.title}><div className="n" aria-hidden="true">{i + 1}</div><h3>{st.title}</h3><p>{st.text}</p></li>
             ))}

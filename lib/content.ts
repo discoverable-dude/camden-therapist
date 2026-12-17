@@ -1,6 +1,9 @@
 import 'server-only'
 import { cache } from 'react'
 import { sanityFetch } from '@/sanity/live'
+
+// Every Sanity fetch carries this cache tag so the publish webhook (/api/revalidate) can clear it.
+export const SANITY_TAG = 'sanity-content'
 import {
   defaultAbout,
   defaultContact,
@@ -60,7 +63,8 @@ function merge<T>(fallback: T, value: unknown): T {
 
 async function load<T>(key: keyof typeof QUERIES, fallback: T, stega: boolean): Promise<T> {
   try {
-    const { data } = await sanityFetch({ query: QUERIES[key], ...(stega ? {} : { stega: false }) })
+    const { data } = await sanityFetch({ query: QUERIES[key], ...(stega ? {} : { stega: false }),
+      tags: [SANITY_TAG] })
     return merge(fallback, data)
   } catch (err) {
     console.error(`Sanity fetch failed for ${key}`, err)
@@ -89,6 +93,7 @@ export const getPosts = cache(async (stega: boolean = true): Promise<{ posts: Po
     const { data } = await sanityFetch({
       query: `*[_type == "post" && defined(slug.current) && defined(publishedAt)] | order(publishedAt desc){${POST_SUMMARY}}`,
       ...(stega ? {} : { stega: false }),
+      tags: [SANITY_TAG],
     })
     const posts = (data ?? []) as PostSummary[]
     if (posts.length) return { posts, fromSanity: true }
@@ -106,6 +111,7 @@ export const getPost = cache(async (slug: string, stega: boolean = true): Promis
       query: `*[_type == "post" && slug.current == $slug][0]{${POST_FULL}}`,
       params: { slug },
       ...(stega ? {} : { stega: false }),
+      tags: [SANITY_TAG],
     })
     return (data as Post | null) ?? null
   } catch (err) {
